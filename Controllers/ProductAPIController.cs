@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using products_back.DataSimulation;
 using products_back.Models;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ namespace products_back.Controllers
 {
     [ApiController]
     [Route("api/products")]
-
+    [Authorize(Roles = "Admin")] // Only Admin can access
     public class ProductAPIController :ControllerBase
     {
 
