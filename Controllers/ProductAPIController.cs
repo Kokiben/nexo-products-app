@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using products_back.DataSimulation;
-using products_back.Models;
+using products_back.Services;
 using System.Collections.Generic;
 
 
@@ -17,11 +16,11 @@ namespace products_back.Controllers
     {
 
 
-        private readonly ProductDataSimulation _Context;
+        private readonly ProductService _productService;
 
-        public ProductAPIController(ProductDataSimulation Context)
+        public ProductAPIController(ProductService productService)
         {
-            _Context = Context;
+            _productService = productService;
      
         }
 
@@ -29,9 +28,9 @@ namespace products_back.Controllers
        // [ProducesResponseType(StatusCodes.Status200OK)]
         public IActionResult GetAllProducts()
         {
-            var Products = _Context.Products.ToList();
+           
 
-            return Ok(Products);
+            return Ok(_productService.GetAll());
         }
 
 
@@ -42,7 +41,7 @@ namespace products_back.Controllers
 
         public IActionResult GetProductById(int id)
         {
-            var product = _Context.Products.FirstOrDefault(p => p.Id == id);
+            var product = _productService.GetProductById(id);
 
             if(product == null)
             {

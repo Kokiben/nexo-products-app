@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using products_back.DataSimulation;
 using products_back.Models;
+using products_back.Services;
 using products_back.Config;
 using System.Text;
 using BCrypt.Net;
@@ -24,8 +25,12 @@ namespace products_back
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerWithJwt();
 
-            builder.Services.AddScoped<JwtAuthFilter>();
             builder.Services.AddScoped<JwtHelper>();
+
+            builder.Services.AddScoped<AuthService>();
+            builder.Services.AddScoped<ProductService>();
+
+            builder.Services.AddJwtAuthentication(builder.Configuration);
 
 
             // Add DbContext for InMemory database.
