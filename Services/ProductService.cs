@@ -20,5 +20,15 @@ namespace products_back.Services
         {
             return _data.Products.FirstOrDefault(p => p.Id == id);
         }
+
+        public void AddNew(Product product)
+        {
+            if (_data.Products.Any())
+                product.Id = _data.Products.Max(p => p.Id) + 1;
+            else
+                product.Id = 1;
+            _data.Products.Add(product);
+            _data.SaveChanges();
+        }
     }
 }

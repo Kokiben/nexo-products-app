@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using products_back.Models;
 using products_back.Services;
 using System.Collections.Generic;
 
@@ -11,7 +12,7 @@ namespace products_back.Controllers
 {
     [ApiController]
     [Route("api/products")]
-    [Authorize(Roles = "Admin")] // Only Admin can access
+    //[Authorize(Roles = "Admin")] // Only Admin can access
     public class ProductAPIController :ControllerBase
     {
 
@@ -48,6 +49,20 @@ namespace products_back.Controllers
                 return NotFound();
             }
             return Ok(product);
+        }
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        public IActionResult AddProduct(Product product)
+        {
+            try
+            {
+                _productService.AddNew(product);
+                return Ok(product);
+            }
+            catch(Exception ex)
+            {
+                return BadRequest(ex);
+            }
         }
 
     }
