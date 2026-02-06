@@ -30,5 +30,21 @@ namespace products_back.Services
             _data.Products.Add(product);
             _data.SaveChanges();
         }
+
+        public Product? Update(int id, Product Updateproduct)
+        {
+            var product = _data.Products.FirstOrDefault(p => p.Id == id);
+            if (product == null)
+                return null;
+
+            product.Name = Updateproduct.Name;
+            product.Description = Updateproduct.Description;
+            product.price = Updateproduct.price;
+
+            _data.SaveChanges();
+            return product;
+
+
+        }
     }
 }

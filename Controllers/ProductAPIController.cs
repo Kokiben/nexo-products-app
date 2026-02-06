@@ -65,5 +65,19 @@ namespace products_back.Controllers
             }
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}")]
+
+        public IActionResult UpdateProduct(int id, Product updatedProduct)
+        {
+            var product = _productService.Update(id, updatedProduct);
+
+            if (product == null)
+                return NotFound();
+
+            return Ok(product);
+        }
+
+
     }
 } 
