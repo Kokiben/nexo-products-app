@@ -52,6 +52,8 @@ namespace products_back.Controllers
         }
         [Authorize(Roles = "Admin")]
         [HttpPost]
+        // [ProducesResponseType(StatusCodes.Status200OK)]
+        // [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult AddProduct(Product product)
         {
             try
@@ -67,7 +69,9 @@ namespace products_back.Controllers
 
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
-
+        // [ProducesResponseType(StatusCodes.Status200OK)]
+        // [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        // [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UpdateProduct(int id, Product updatedProduct)
         {
             var product = _productService.Update(id, updatedProduct);
@@ -80,6 +84,9 @@ namespace products_back.Controllers
 
         [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
+        // [ProducesResponseType(StatusCodes.Status200OK)]
+        // [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        // [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult DeleteProduct(int id)
         {
            _productService.Delete(id);

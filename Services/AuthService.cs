@@ -53,5 +53,22 @@ namespace products_back.Services
             
         }
 
+        public User Register(string username, string password)
+        {
+            if (_context.Users.Any(u => u.Username == username))
+                throw new Exception("UserName already exists");
+
+            var user = new User
+            {
+                Username = username,
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
+                Role = "Admin"
+            };
+            _context.Users.Add(user);
+            _context.SaveChanges();
+            return user;
+
+
+        }
     }
 }
