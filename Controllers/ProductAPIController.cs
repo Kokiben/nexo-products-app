@@ -78,6 +78,16 @@ namespace products_back.Controllers
             return Ok(product);
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("{id}")]
+        public IActionResult DeleteProduct(int id)
+        {
+           _productService.Delete(id);
+
+            return NoContent();
+        }
+
+
 
     }
 } 

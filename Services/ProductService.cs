@@ -46,5 +46,18 @@ namespace products_back.Services
 
 
         }
+        public void Delete(int id)
+        {
+            var product = _data.Products.FirstOrDefault(p => p.Id == id);
+            if (product != null)
+            {
+
+                _data.Products.Remove(product);
+                _data.SaveChanges();
+            }
+          
+
+
+        }
     }
 }
